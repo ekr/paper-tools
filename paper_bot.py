@@ -84,9 +84,10 @@ def main():
         dir_name = "research_papers"
     
     os.makedirs(dir_name, exist_ok=True)
-    summary_file = f"reading_list_{dir_name}.txt"
+    summary_file_txt = os.path.join(dir_name, f"reading_list_{dir_name}.txt")
+    summary_file_pdf = os.path.join(dir_name, f"reading_list_{dir_name}.pdf")
     
-    with open(summary_file, "w") as f:
+    with open(summary_file_txt, "w") as f:
         f.write(f"Reading List for: {topic}\n")
         f.write("=" * 40 + "\n\n")
 
@@ -122,7 +123,16 @@ def main():
             except Exception as e:
                 print(f"Failed to download {title}: {e}")
 
-    print(f"\nAll done! Summary saved to {summary_file} and papers are in the '{dir_name}/' directory.")
+    # Convert to PDF using enscript
+    print("\nConverting summary to PDF...")
+    try:
+        import subprocess
+        subprocess.run(f"enscript -p - {summary_file_txt} | ps2pdf - {summary_file_pdf}", shell=True, check=True, stderr=subprocess.DEVNULL)
+        print(f"PDF summary created: {summary_file_pdf}")
+    except Exception as e:
+        print(f"Failed to convert summary to PDF: {e}")
+
+    print(f"\nAll done! Results are in the '{dir_name}/' directory.")
 
 if __name__ == "__main__":
     main()
