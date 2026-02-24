@@ -1,1 +1,1 @@
-Some AI-based eutilities for writing papers
+Some AI-based utilities for writing papers
